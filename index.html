@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skypass x VibeCon</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Brockmann';
+      src: url('brockmann-medium.otf') format('opentype');
+      font-weight: 500;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #1a1a2e;
+      scroll-behavior: smooth;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      padding: 22px 40px;
+      background: #fff;
+      border-bottom: 3px solid #3B4CCA;
+      position: sticky;
+      top: 0;
+      margin-bottom: 0;
+      z-index: 10;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      margin-right: auto;
+    }
+
+    .nav-left img.vibecon-logo {
+      height: 26px;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-center a {
+      font-family: 'Brockmann', sans-serif;
+      font-size: 14px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-center a:hover {
+      color: #3B4CCA;
+    }
+
+    .nav-right {
+      margin-left: auto;
+    }
+
+    .nav-cta {
+      font-family: 'Brockmann', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff !important;
+      background: #4361EE;
+      padding: 12px 28px;
+      border-radius: 0;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #2f3db0;
+      color: #fff !important;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px 60px;
+      position: relative;
+      overflow: hidden;
+      background-color: #fff;
+      background-image: url('bg-hero.png');
+      background-size: 100% auto;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-logo {
+      height: clamp(70px, 12vw, 130px);
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Brockmann', sans-serif;
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 500;
+      color: #1a1a2e;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .inline-vibecon {
+      height: 32px;
+      vertical-align: baseline;
+      position: relative;
+      top: 2px;
+    }
+
+    .date-badge {
+      font-family: 'Brockmann', sans-serif;
+      display: inline-block;
+      background: rgba(224, 226, 240, 0.85);
+      color: #555;
+      padding: 10px 28px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+    }
+
+    .copy-block {
+      max-width: 620px;
+      margin-bottom: 20px;
+      background: rgba(240, 241, 247, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 20px 32px;
+      border-radius: 12px;
+    }
+
+    .copy-block p {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      color: #333;
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .copy-block .inline-vibecon-sm {
+      height: 16px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .contact {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      background: rgba(240, 241, 247, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .contact a {
+      color: #3B4CCA;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-cta {
+      font-family: 'Brockmann', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      background: #4361EE;
+      padding: 16px 40px;
+      border-radius: 0;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .hero-cta:hover {
+      background: #2f3db0;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      color: #3B4CCA;
+      text-decoration: none;
+      animation: bounce 2s infinite;
+      z-index: 5;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Starknet powered by */
+    .powered-by {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .powered-by span {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    .powered-by img {
+      height: 26px;
+    }
+
+    /* Section 2 - Message from Starknet */
+    .starknet-message {
+      min-height: 100vh;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 40px;
+    }
+
+    .message-inner {
+      max-width: 800px;
+    }
+
+    .message-pill {
+      font-family: 'Brockmann', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #c5cbe8;
+      color: #0a0a0a;
+      padding: 14px 36px 14px 36px;
+      font-size: 15px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+    }
+
+    .message-inner h2 {
+      font-family: 'Brockmann', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 500;
+      color: #0a0a0a;
+      line-height: 1.2;
+      margin-bottom: 40px;
+      letter-spacing: -0.5px;
+    }
+
+    .message-inner p {
+      font-family: 'Brockmann', sans-serif;
+      font-size: 17px;
+      color: #888;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .message-inner p strong {
+      color: #333;
+    }
+
+    .message-signature {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .message-signature img {
+      height: 32px;
+    }
+
+    .message-signature .sig-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .message-signature .sig-text strong {
+      color: #333;
+      display: block;
+      font-size: 16px;
+    }
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 16px;
+      }
+
+      .nav-center {
+        display: none;
+      }
+
+      .nav-left img.vibecon-logo {
+        height: 20px;
+      }
+
+      .nav-cta {
+        font-size: 12px;
+        padding: 8px 16px;
+      }
+
+      .hero {
+        height: 100svh;
+        padding: 0 16px 20px;
+        background-size: 180% auto;
+        background-position: center bottom;
+      }
+
+      .hero-logo {
+        height: 55px;
+        max-width: 90vw;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+        gap: 6px;
+      }
+
+      .inline-vibecon {
+        height: 18px;
+      }
+
+      .date-badge {
+        font-size: 12px;
+        padding: 8px 18px;
+        margin-bottom: 16px;
+      }
+
+      .hero-cta {
+        font-size: 13px;
+        padding: 12px 28px;
+      }
+
+      .powered-by {
+        margin-bottom: 12px;
+      }
+
+      .powered-by span {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+      }
+
+      .powered-by img {
+        height: 16px;
+      }
+
+      .scroll-arrow {
+        font-size: 22px;
+        bottom: 16px;
+      }
+
+      .starknet-message {
+        padding: 48px 20px;
+        min-height: auto;
+      }
+
+      .message-inner h2 {
+        font-size: 24px;
+        margin-bottom: 24px;
+      }
+
+      .message-inner p {
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      .message-pill {
+        font-size: 10px;
+        padding: 8px 20px;
+        letter-spacing: 1.5px;
+        margin-bottom: 20px;
+      }
+
+      .message-pill img {
+        height: 12px !important;
+      }
+
+      .message-signature {
+        margin-top: 32px;
+      }
+
+      .message-signature img {
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <nav>
+      <div class="nav-left">
+        <img src="vibecon-logo.png" alt="VibeCon" class="vibecon-logo">
+      </div>
+      <div class="nav-center">
+        <a href="https://vibecon.com" target="_blank">About</a>
+        <a href="https://vibecon.com" target="_blank">How It Works</a>
+        <a href="https://vibecon.com" target="_blank">Judges</a>
+        <a href="https://vibecon.com" target="_blank">Partners</a>
+        <a href="https://vibecon.com" target="_blank">FAQ</a>
+        <a href="https://vibecon.com" target="_blank">Rules</a>
+      </div>
+      <div class="nav-right">
+        <a href="https://vibecon.com" target="_blank" class="nav-cta">Sign Up & Apply</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-content">
+        <div class="powered-by">
+          <span>Powered by</span>
+          <img src="starknet-logo.svg" alt="Starknet">
+        </div>
+        <img src="skypass-logo.svg" alt="SKYPASS" class="hero-logo">
+        <div class="hero-subtitle">Fly to <img src="vibecon-text.png" alt="VibeCon" class="inline-vibecon">, on us.</div>
+        <div class="date-badge">16th &ndash; 17th April 2026 &middot; Bengaluru</div>
+        <a href="https://vibecon.com" target="_blank" class="hero-cta">Sign Up And Apply &rarr;</a>
+      </div>
+      <a href="#message" class="scroll-arrow">&darr;</a>
+    </div>
+
+    <div class="starknet-message" id="message">
+      <div class="message-inner">
+        <div class="message-pill">A Message From <img src="starknet-logo.svg" alt="Starknet" style="height: 18px; vertical-align: middle; position: relative; top: -1px; margin-left: 4px;"></div>
+        <h2>We don't want you to be held back by a flight ticket.</h2>
+        <p>
+          Hi, this is Akash and Adithya from Starknet.
+        </p>
+        <p>
+          When we heard that VibeCon is bringing the top 300 builders in India into one room,with a direct interview with YC on the line,we knew we had to do something big.
+        </p>
+        <p>
+          Personally, there have been moments in our lives where we couldn't afford to go chase opportunities. <strong>We don't want that to be the case for you.</strong>
+        </p>
+        <p>
+          So we're sponsoring flights for 5 builders through Skypass. Your Round 2 video submissions are going to be used to shortlist,<strong>we'll be reaching out soon.</strong>
+        </p>
+        <div class="message-signature">
+          <img src="starknet-symbol.svg" alt="Starknet">
+          <div class="sig-text">
+            <strong><a href="https://x.com/akashneelesh" target="_blank" style="color: #333; text-decoration: none;">Akash</a> & <a href="https://x.com/adiihq" target="_blank" style="color: #333; text-decoration: none;">Adithya</a>, Starknet</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+</body>
+</html>
